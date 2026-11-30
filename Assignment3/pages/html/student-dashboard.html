@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Dashboard | InternshipSeekers</title>
+  <link rel="stylesheet" href="../../index.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-root="../../" data-page="student-dashboard">
+  <!-- The navbar and footer are built by ../../index.js -->
+  <header class="site-header" id="site-header"></header>
+  <main class="container main dashboard-content" id="student-dashboard">
+    <section class="welcome"><div><span class="eyebrow">Student Dashboard</span><h1 id="welcome-title">Welcome to your dashboard</h1><p class="muted" id="profile-summary">Add your details to see your profile here.</p></div></section>
+    <section class="dashboard-stats">
+      <article class="card stat"><span>Profile completion</span><strong id="profile-completion">0%</strong><a href="profile-builder.html">Complete your profile →</a></article>
+      <article class="card stat"><span>Saved opportunities</span><strong id="saved-count">0</strong><a href="../../index.html#internships">Browse internships →</a></article>
+      <article class="card stat"><span>Applications</span><strong id="application-count">0</strong><a href="#applications">Track applications →</a></article>
+    </section>
+    <section class="internship-browser">
+      <section class="dashboard-section">
+        <div class="section-title"><h2 id="recommended-title">Recommended internships</h2><p>Matches consider your skills, degree, semester, experience, location, work setup, and availability.</p></div>
+        <div class="job-list" id="internships-list"></div>
+      </section>
+      <aside class="internship-preview card" id="internship-details">
+        <p class="empty-state" id="detail-placeholder">Select “View details” on an internship to see its full information here.</p>
+        <div id="detail-content" hidden>
+          <div class="detail-dialog-header"><div><span class="eyebrow">Internship details</span><p class="muted" id="detail-company"></p></div></div>
+          <h2 id="detail-title"></h2>
+          <p class="detail-meta" id="detail-meta"></p>
+          <p class="match-score" id="detail-match"></p>
+          <section><h3>About this internship</h3><p id="detail-description"></p></section>
+          <section><h3>What you will do</h3><ul id="detail-responsibilities"></ul></section>
+          <section><h3>What we are looking for</h3><ul id="detail-requirements"></ul></section>
+          <section><h3>Skills</h3><p id="detail-skills"></p></section>
+          <section><h3>How to apply</h3><p id="detail-application"></p></section>
+          <div class="detail-dialog-actions"><button class="button" id="detail-apply" type="button">Apply now</button><button class="button" id="detail-save" type="button">Save role</button></div>
+        </div>
+      </aside>
+    </section>
+    <section class="dashboard-section card" id="applications">
+      <h2 id="applications-title">Recent Applications</h2>
+      <p class="muted" id="applications-empty">You have not applied to any internships yet.</p>
+      <ul id="applications-list"></ul>
+    </section>
+    <button class="button small" id="clear-profile" type="button">Clear Profile</button>
+  </main>
+  <footer class="container footer" id="site-footer"></footer>
+  <script src="../../index.js"></script>
+  <script src="../js/student-dashboard.js"></script>
+</body>
+</html>

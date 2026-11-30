@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Build Your Profile | InternshipSeekers</title>
+  <link rel="stylesheet" href="../../index.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-root="../../" data-page="profile-builder">
+  <!-- The navbar and footer are built by ../../index.js -->
+  <header class="site-header" id="site-header"></header>
+  <main class="main">
+    <form class="form-shell card" id="profile-form">
+      <h1>Create Your Student Profile</h1>
+      <p class="subtitle">Tell employers about your studies, skills, and work.</p>
+      <section>
+        <div class="section-title" id="academic"><h2 id="academic-title">1. Academic Details</h2></div>
+        <div class="form-grid">
+          <div class="field"><label for="first">First Name</label><input id="first" name="first" placeholder="For example: Ayesha" maxlength="40" required><small class="field-error">Please enter a first name.</small></div>
+          <div class="field"><label for="last">Last Name</label><input id="last" name="last" placeholder="For example: Khan" maxlength="40" required><small class="field-error">Please enter a last name.</small></div>
+          <div class="field full"><label for="email">Account Email</label><input id="email" name="email" type="email" maxlength="254" readonly></div>
+          <div class="field"><label for="university">University / Institution</label><input id="university" name="university" placeholder="For example: City University" maxlength="100" required><small class="field-error">Please enter your university or institution.</small></div>
+          <div class="field"><label for="degree">Degree Program</label><input id="degree" name="degree" placeholder="e.g. BS Computer Science" maxlength="100" required><small class="field-error">Please enter your degree program.</small></div>
+          <div class="field"><label for="semester">Semester (1–8)</label><input id="semester" name="semester" type="number" min="1" max="8" step="1" placeholder="Enter 1 to 8" required><small class="field-error">Enter a whole semester number from 1 to 8.</small></div>
+          <div class="field"><label for="graduation">Expected Graduation</label><input id="graduation" name="graduation" type="month"></div>
+        </div>
+      </section>
+      <section>
+        <div class="section-title section-spaced"><h2 id="skills-title">2. Structured Skills</h2><p>Enter your category and skill. Enter proficiency from 1 (Beginner) to 3 (Advanced).</p></div>
+        <div id="skills-list">
+        <div class="skill-row">
+          <div class="field"><label for="category-one">Category</label><select id="category-one" name="skills[0][category]"><option value="">Choose a category</option><option>Technology</option><option>Design</option><option>Business</option><option>Communication</option><option>Other</option></select></div>
+          <div class="field"><label for="skill-one">Specific Skill</label><input id="skill-one" name="skills[0][name]" placeholder="Type a skill" maxlength="50"></div>
+          <div class="field"><label for="level-one">Proficiency (1–3)</label><input id="level-one" name="skills[0][level]" type="number" min="1" max="3" step="1" placeholder="1, 2, or 3"><small class="field-error">Enter a whole number from 1 to 3.</small></div>
+          <button class="icon-button remove-skill" type="button">×</button>
+        </div>
+        <div class="skill-row">
+          <div class="field"><label for="category-two">Category</label><select id="category-two" name="skills[1][category]"><option value="">Choose a category</option><option>Technology</option><option>Design</option><option>Business</option><option>Communication</option><option>Other</option></select></div>
+          <div class="field"><label for="skill-two">Specific Skill</label><input id="skill-two" name="skills[1][name]" placeholder="Type a skill" maxlength="50"></div>
+          <div class="field"><label for="level-two">Proficiency (1–3)</label><input id="level-two" name="skills[1][level]" type="number" min="1" max="3" step="1" placeholder="1, 2, or 3"><small class="field-error">Enter a whole number from 1 to 3.</small></div>
+          <button class="icon-button remove-skill" type="button">×</button>
+        </div>
+        </div>
+        <button class="button small" type="button" id="add-skill">+ Add another skill</button>
+      </section>
+      <section>
+        <div class="section-title section-spaced"><h2>3. Experience</h2><p>Previous internships and related projects can improve your matches. This is optional.</p></div>
+        <div class="field"><label for="experience">Previous internships or related projects</label><textarea id="experience" name="experience" rows="4" maxlength="1000" placeholder="For example: Frontend internship using HTML, CSS, and JavaScript"></textarea></div>
+      </section>
+      <section>
+        <div class="section-title section-spaced"><h2>4. Internship Preferences</h2><p>These preferences help us show internships that suit you.</p></div>
+        <div class="form-grid">
+          <div class="field"><label for="preferred-location">Preferred Location</label><input id="preferred-location" name="preferredLocation" placeholder="City or area" maxlength="100"></div>
+          <div class="field"><label for="preferred-work-mode">Preferred Work Setup</label><select id="preferred-work-mode" name="preferredWorkMode"><option value="">No preference</option><option value="Remote">Remote</option><option value="Hybrid">Hybrid</option><option value="On-site">On-site</option></select></div>
+          <div class="field"><label for="available-from">Available From</label><input id="available-from" name="availableFrom" type="month"></div>
+        </div>
+      </section>
+      <section id="portfolio">
+        <div class="section-title section-spaced"><h2 id="portfolio-title">5. Portfolio Links</h2></div>
+        <div class="form-grid">
+          <div class="field"><label for="linkedin">LinkedIn URL</label><input id="linkedin" name="linkedin" type="url" placeholder="https://linkedin.com/in/..." maxlength="300"><small class="field-error">Enter a full link starting with https://.</small></div>
+          <div class="field"><label for="github">GitHub URL</label><input id="github" name="github" type="url" placeholder="https://github.com/..." maxlength="300"><small class="field-error">Enter a full link starting with https://.</small></div>
+          <div class="field"><label for="portfolio-url">Personal Portfolio URL</label><input id="portfolio-url" name="portfolio" type="url" placeholder="https://..." maxlength="300"><small class="field-error">Enter a full link starting with https://.</small></div>
+          <div class="field"><label for="resume">Select Resume (PDF)</label><input id="resume" name="resume" type="file" accept="application/pdf"><small class="muted">The prototype records the filename only; it does not upload or store the file.</small></div>
+        </div>
+      </section>
+      <div class="actions"><a class="button" href="student-dashboard.html" id="save-exit">Save &amp; Exit</a><button class="button" type="submit">Save Profile &amp; Go to Dashboard →</button></div>
+    </form>
+  </main>
+  <footer class="container footer" id="site-footer"></footer>
+  <script src="../../index.js"></script>
+  <script src="../js/profile-builder.js"></script>
+</body>
+</html>

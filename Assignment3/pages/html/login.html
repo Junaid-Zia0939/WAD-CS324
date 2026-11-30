@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | InternshipSeekers</title>
+  <link rel="stylesheet" href="../../index.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-root="../../" data-page="login">
+  <!-- The navbar and footer are built by ../../index.js -->
+  <header class="site-header" id="site-header"></header>
+  <main class="container"><section class="form-card card">
+    <h1 id="login-title">Welcome Back</h1><p class="subtitle">Log in to continue to your InternshipSeekers account.</p>
+    
+    <form id="login-form"><div class="form-grid">
+      <div class="field full"><label for="account-type">Account Type</label><select id="account-type" name="accountType" required><option value="student">Student</option><option value="employer">Employer</option></select></div>
+      <div class="field full"><label for="email">Email Address</label><input id="email" name="email" type="email" placeholder="name@example.com" maxlength="254" required><small class="field-error">Enter a valid email address.</small></div>
+      <div class="field full"><label for="password">Password</label><input id="password" name="password" type="password" placeholder="Enter your password" maxlength="128" required><small class="field-error">Please enter your password.</small></div>
+    </div><p class="prototype-note" id="login-message"></p><button class="button wide" type="submit">Login</button></form>
+    <p class="center muted form-note">New here? <a href="register.html">Create a student account</a></p>
+    <p class="center muted">Employer? <a href="employer-register.html">Register your company</a></p>
+  </section></main>
+  <footer class="container footer" id="site-footer"></footer>
+  <script src="../../index.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>
