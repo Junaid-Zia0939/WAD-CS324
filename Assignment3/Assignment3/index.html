@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore internships and build a student profile with InternshipSeekers.">
+  <title>InternshipSeekers | Find Internships</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body data-root="" data-page="home">
+  <!-- The navbar is built by index.js -->
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="hero container">
+      <span class="eyebrow">A smarter start to your career</span>
+      <h1 id="hero-title">Find the Perfect Internship with Skill Matching</h1>
+      <p>Stop guessing. Compare your skills and proficiency levels with opportunities from companies looking for emerging talent.</p>
+      <div class="hero-actions">
+        <a class="button" href="pages/html/register.html">Create Student Account</a>
+        <a class="button" href="pages/html/employer-register.html">Register as an Employer</a>
+        <a class="button" href="formValidation/010_Junaid_Zia.html">Internship Interest Form</a>
+        <a class="button" href="formValidation/057_Manizha_Qambary.html">Internship Interest Form (Manizha)</a>
+      </div>
+      <figure class="hero-photo">
+        <img src="assets/images/hero.svg" alt="Placing internships, learning skills and personal growth">
+        <figcaption>Placing internships, learning skills, development and personal growth</figcaption>
+      </figure>
+    </section>
+
+    <!-- The 3 steps are created by home.js from the "steps" array -->
+    <section class="container section" id="how-it-works">
+      <div class="section-title center">
+        <h2 id="how-title">How it works</h2>
+        <p>Three clear steps from profile to opportunity.</p>
+      </div>
+      <div class="steps" id="steps-list"></div>
+    </section>
+
+    <section class="container section">
+      <aside class="ad-banner" id="sponsored">
+        <img src="assets/images/ad.svg" alt="AI for Everyone course advertisement">
+        <div class="ad-text">
+          <span class="sponsored-label">Sponsored</span>
+          <p>Learn about artificial intelligence with Coursera.</p>
+          <a href="https://www.coursera.org/learn/ai-for-everyone">AI for Everyone</a>
+          <a href="https://www.coursera.org/courses">Explore Coursera courses</a>
+        </div>
+        <small>Advertisement</small>
+      </aside>
+    </section>
+
+    <section class="container section" id="internships">
+      <div class="section-title center">
+        <h2 id="internships-title">Internship Opportunities</h2>
+        <p>Browse openings shared by employers. Filter, sort and save the ones you like.</p>
+      </div>
+
+      <!-- Controls: category buttons, search box and sort dropdown -->
+      <div class="controls card">
+        <div class="category-buttons" id="category-buttons">
+          <button class="button small filter-button active" type="button" data-category="All">All</button>
+          <button class="button small filter-button" type="button" data-category="Technology">Technology</button>
+          <button class="button small filter-button" type="button" data-category="Data">Data</button>
+          <button class="button small filter-button" type="button" data-category="Design">Design</button>
+          <button class="button small filter-button" type="button" data-category="Business">Business</button>
+        </div>
+        <div class="control-row">
+          <div class="field">
+            <label for="search-input">Search</label>
+            <input id="search-input" type="search" placeholder="Search by title, company or city" maxlength="60">
+          </div>
+          <div class="field">
+            <label for="sort-select">Sort by</label>
+            <select id="sort-select">
+              <option value="default">Default order</option>
+              <option value="stipend-low">Stipend: Low to High</option>
+              <option value="stipend-high">Stipend: High to Low</option>
+              <option value="title-az">Title: A to Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <p class="muted" id="result-count"></p>
+
+      <div class="home-layout">
+        <div>
+          <!-- The cards are created by home.js from the "internships" array -->
+          <div class="featured-opportunities" id="internship-list"></div>
+          <p class="empty-state" id="no-results" hidden>No internships match your search. Try another category or keyword.</p>
+        </div>
+
+        <!-- Side panel: details of the clicked card + saved roles summary -->
+        <div class="side-panel">
+          <aside class="card side-box" id="details-panel">
+            <h3>Internship details</h3>
+            <p class="muted" id="details-placeholder">Click "View details" on a card to see its full information here.</p>
+            <div id="details-box" hidden>
+              <h4 id="details-title"></h4>
+              <p class="muted" id="details-company"></p>
+              <p><strong id="details-stipend"></strong></p>
+              <p class="apply-date" id="details-deadline"></p>
+              <p id="details-description"></p>
+              <p class="muted" id="details-skills"></p>
+            </div>
+          </aside>
+
+          <aside class="card side-box" id="saved-panel">
+            <h3>Saved roles</h3>
+            <p class="muted" id="saved-empty">You have not saved any roles yet.</p>
+            <ul id="saved-list"></ul>
+            <div class="saved-summary">
+              <p>Saved: <strong id="saved-count">0</strong></p>
+              <p>Total monthly stipend: <strong id="saved-total">PKR 0</strong></p>
+              <p>Average stipend: <strong id="saved-average">PKR 0</strong></p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery: the images are created by home.js and lazy loaded -->
+    <section class="container section" id="gallery-section">
+      <div class="section-title center">
+        <h2>Life at our partner companies</h2>
+        <p>Scroll down and watch the pictures load when they come into view.</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+  </main>
+
+  <!-- The footer is built by index.js -->
+  <footer class="container footer" id="site-footer"></footer>
+
+  <!-- index.js (shared) must come first, then the data, then the page logic -->
+  <script src="index.js"></script>
+  <script src="pages/js/data.js"></script>
+  <script src="pages/js/home.js"></script>
+</body>
+</html>

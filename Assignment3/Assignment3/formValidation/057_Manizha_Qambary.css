@@ -1,0 +1,28 @@
+.manizha-form-main { padding: 36px 0 56px; }
+.manizha-form-card { max-width: 680px; margin: 0 auto; padding: 30px; }
+.manizha-form-card h1 { margin: 6px 0; font-size: 2.2rem; }
+.manizha-form-card .subtitle { text-align: left; }
+.manizha-form-field { margin: 16px 0; }
+.manizha-form-field > label, .manizha-form-field legend { font-weight: 700; }
+.manizha-form-field input:not([type="radio"]):not([type="checkbox"]), .manizha-form-field select { width: 100%; padding: 11px 12px; border: 1px solid #aebdcb; border-radius: 8px; background: #fff; color: #172c26; font: inherit; }
+.manizha-form-field input:focus, .manizha-form-field select:focus { outline: 3px solid rgba(23, 107, 80, 0.16); border-color: #176b50; }
+.manizha-form-field input[type="radio"], .manizha-form-field input[type="checkbox"] { accent-color: #176b50; }
+.radio-field { min-width: 0; padding: 12px; border: 1px solid #cfd9d1; border-radius: 8px; }
+.radio-field legend { padding: 0 5px; }
+.radio-options { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.radio-options label, .checkbox-field label { display: inline-flex; align-items: center; gap: 8px; }
+.manizha-form-field .field-error { display: none; }
+.manizha-form-field.invalid input:not([type="radio"]):not([type="checkbox"]), .manizha-form-field.invalid select { border-color: #b42318; background: #fff8f7; }
+.manizha-form-field.invalid .field-error { display: block; }
+.radio-field.invalid legend, .checkbox-field.invalid > label { color: #b42318; }
+.radio-field.invalid { border-color: #b42318; }
+.manizha-form-message { min-height: 1.5em; margin: 12px 0 0; color: #176b50; font-weight: 700; }
+.manizha-form-message.error { color: #b42318; }
+body[data-theme="dark"] .manizha-form-field input:not([type="radio"]):not([type="checkbox"]),
+body[data-theme="dark"] .manizha-form-field select { background: #24332c; border-color: #496055; color: #e6eee8; }
+body[data-theme="dark"] .radio-field { border-color: #496055; }
+@media (max-width: 640px) {
+  .manizha-form-main { padding-top: 22px; }
+  .manizha-form-card { padding: 20px; }
+  .manizha-form-card h1 { font-size: 1.8rem; }
+}

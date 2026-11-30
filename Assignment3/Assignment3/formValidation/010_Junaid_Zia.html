@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Internship application interest form with client-side validation.">
+  <title>Internship Interest Form | InternshipSeekers</title>
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="010_Junaid_Zia.css">
+</head>
+<body data-root="../" data-page="form-validation">
+  <header class="site-header" id="site-header"></header>
+  <main class="container validation-main">
+    <section class="validation-card card">
+      <span class="eyebrow">Student Application</span>
+      <h1>Tell us about your internship interests</h1>
+      <p class="subtitle">Complete this form to prepare an internship inquiry.</p>
+      <form id="interest-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <input id="full-name" name="fullName" type="text" maxlength="60" autocomplete="name" required>
+            <small class="field-error" id="full-name-error">Enter your full name using letters and spaces.</small>
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" maxlength="254" autocomplete="email" required>
+            <small class="field-error" id="email-error">Enter a valid email address.</small>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" required>
+            <small class="field-error" id="phone-error">Enter a phone number with 10 to 15 digits.</small>
+          </div>
+          <div class="field">
+            <label for="age">Age</label>
+            <input id="age" name="age" type="number" min="16" max="35" step="1" required>
+            <small class="field-error" id="age-error">Age must be between 16 and 35.</small>
+          </div>
+          <div class="field full">
+            <label for="category">Preferred internship area</label>
+            <select id="category" name="category" required>
+              <option value="">Choose an area</option>
+              <option>Technology</option>
+              <option>Data</option>
+              <option>Design</option>
+              <option>Business</option>
+            </select>
+            <small class="field-error" id="category-error">Choose an internship area.</small>
+          </div>
+          <fieldset class="field full choice-group" id="availability-group">
+            <legend>Work availability</legend>
+            <label><input type="radio" name="availability" value="Full-time"> Full-time</label>
+            <label><input type="radio" name="availability" value="Part-time"> Part-time</label>
+            <small class="field-error" id="availability-error">Select your availability.</small>
+          </fieldset>
+          <div class="field full">
+            <label class="checkbox-label"><input id="terms" name="terms" type="checkbox" required> I confirm that the information above is correct.</label>
+            <small class="field-error" id="terms-error">Please confirm your information.</small>
+          </div>
+        </div>
+        <p class="form-message" id="form-message" aria-live="polite"></p>
+        <button class="button wide" type="submit">Submit interest</button>
+      </form>
+    </section>
+  </main>
+  <footer class="container footer" id="site-footer"></footer>
+  <script src="../index.js"></script>
+  <script src="010_Junaid_Zia.js"></script>
+</body>
+</html>
