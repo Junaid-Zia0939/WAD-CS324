@@ -430,14 +430,17 @@ contact.rel = 'noopener noreferrer';
         : 'No fixed-duration ad rates are currently available.'
     ));
 
-    if (advertisingContactEmail) {
-      pricingSummary.append(document.createTextNode(' '));
+   if (advertisingContactEmail) {
+  pricingSummary.append(document.createTextNode(' '));
 
-      const contact = document.createElement('a');
-      contact.href = `mailto:${encodeURIComponent(advertisingContactEmail)}?subject=${encodeURIComponent('Custom internship advertisement duration')}`;
-      contact.textContent = `Contact ${advertisingContactEmail} for a longer/custom duration.`;
-      pricingSummary.append(contact);
-    }
+  const contact = document.createElement('a');
+  contact.href =
+    `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(advertisingContactEmail)}&su=${encodeURIComponent('Custom internship advertisement duration')}`;
+  contact.target = '_blank';
+  contact.rel = 'noopener noreferrer';
+  contact.textContent = `Contact ${advertisingContactEmail} for a longer/custom duration.`;
+  pricingSummary.append(contact);
+}
 
     const company = profileResult.company;
     companyTitle.textContent = company.companyName || 'Company profile';
