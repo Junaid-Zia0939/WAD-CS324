@@ -172,7 +172,10 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     if (advertisingContactEmail) {
       const contact = document.createElement('a');
-      contact.href = `mailto:${encodeURIComponent(advertisingContactEmail)}?subject=${encodeURIComponent('Custom internship advertisement duration')}`;
+     contact.href =
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(advertisingContactEmail)}&su=${encodeURIComponent('Custom internship advertisement duration')}`;
+contact.target = '_blank';
+contact.rel = 'noopener noreferrer';
       contact.textContent = `Contact ${advertisingContactEmail} for a longer or custom duration`;
       adRequestForm.append(contact);
     }
