@@ -319,13 +319,15 @@ document.addEventListener('DOMContentLoaded', async function () {
       const links = document.createElement('div');
       links.className = 'internship-actions';
 
-      if (student?.email) {
-        const email = document.createElement('a');
-        email.className = 'button small secondary';
-        email.href = `mailto:${student.email}`;
-        email.textContent = 'Contact student';
-        links.append(email);
-      }
+    if (student?.email) {
+  const email = document.createElement('a');
+  email.className = 'button small secondary';
+  email.href = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(student.email)}`;
+  email.target = '_blank';
+  email.rel = 'noopener noreferrer';
+  email.textContent = 'Contact student';
+  links.append(email);
+}
 
       for (const [label, value] of [
         ['LinkedIn', student?.linkedinUrl],
