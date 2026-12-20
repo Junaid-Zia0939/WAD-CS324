@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manizha's validated InternshipSeekers application form.">
+  <title>Internship Application Form | InternshipSeekers</title>
+  <link rel="stylesheet" href="../index.css">
+  <link rel="stylesheet" href="057_Manizha_Qambary.css">
+</head>
+<body data-root="../" data-page="manizha-form">
+  <header class="site-header" id="site-header"></header>
+  <main class="container manizha-form-main">
+    <section class="manizha-form-card card">
+      <span class="eyebrow">InternshipSeekers · Student application</span>
+      <h1>Internship Application</h1>
+      <p class="subtitle">Tell us about yourself and the internship you want.</p>
+      <form id="application-form" novalidate>
+        <div class="manizha-form-field field">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" name="fullName" placeholder="For example: Ayesha Khan" maxlength="60" autocomplete="name" required>
+          <small class="field-error">Please enter your full name.</small>
+        </div>
+        <div class="manizha-form-field field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="name@example.com" maxlength="254" autocomplete="email" required>
+          <small class="field-error">Please enter a valid email address.</small>
+        </div>
+        <div class="manizha-form-field field">
+          <label for="phone">Mobile Number</label>
+          <input type="tel" id="phone" name="phone" placeholder="03001234567" maxlength="11" autocomplete="tel" required>
+          <small class="field-error">Enter 11 digits starting with 03, for example 03001234567.</small>
+        </div>
+        <div class="manizha-form-field field">
+          <label for="semester">Current Semester (1–8)</label>
+          <input type="number" id="semester" name="semester" min="1" max="8" step="1" placeholder="Enter 1 to 8" required>
+          <small class="field-error">Enter a whole number from 1 to 8.</small>
+        </div>
+        <fieldset class="manizha-form-field field radio-field" id="work-mode-field">
+          <legend>Preferred Work Setup</legend>
+          <div class="radio-options">
+            <label><input type="radio" name="workMode" value="Remote"> Remote</label>
+            <label><input type="radio" name="workMode" value="Hybrid"> Hybrid</label>
+            <label><input type="radio" name="workMode" value="On-site"> On-site</label>
+          </div>
+          <small class="field-error">Please choose a work setup.</small>
+        </fieldset>
+        <div class="manizha-form-field field">
+          <label for="fieldOfStudy">Field of Interest</label>
+          <select id="fieldOfStudy" name="fieldOfStudy" required>
+            <option value="">Choose a field</option>
+            <option value="Technology">Technology</option>
+            <option value="Data">Data</option>
+            <option value="Design">Design</option>
+            <option value="Business">Business</option>
+          </select>
+          <small class="field-error">Please choose a field of interest.</small>
+        </div>
+        <div class="manizha-form-field field checkbox-field">
+          <label for="agree"><input type="checkbox" id="agree" name="agree" required> I confirm that the information above is correct.</label>
+          <small class="field-error">You must confirm before submitting.</small>
+        </div>
+        <p class="manizha-form-message" id="form-message" aria-live="polite"></p>
+        <button class="button wide" type="submit">Submit Application</button>
+      </form>
+    </section>
+  </main>
+  <footer class="container footer" id="site-footer"></footer>
+  <script src="../index.js"></script>
+  <script src="057_Manizha_Qambary.js"></script>
+</body>
+</html>

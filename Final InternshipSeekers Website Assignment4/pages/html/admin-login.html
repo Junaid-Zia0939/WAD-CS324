@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administrator Sign In | InternshipSeekers</title>
+  <link rel="stylesheet" href="../../index.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-root="../../" data-page="admin-login">
+  <header class="site-header" id="site-header"></header>
+  <main class="container"><section class="form-card card">
+    <h1>Administrator Sign In</h1>
+    <p class="subtitle">This sign-in is for provisioned administrators only.</p>
+    <form id="login-form" data-role="admin"><div class="form-grid">
+      <div class="field full"><label for="email">Administrator Email</label><input id="email" name="email" type="email" maxlength="254" autocomplete="username" required></div>
+      <div class="field full"><label for="password">Password</label><input id="password" name="password" type="password" maxlength="128" autocomplete="current-password" required></div>
+    </div><p class="prototype-note" id="login-message"></p><button class="button wide" type="submit">Sign in as Admin</button></form>
+    <p class="center muted form-note"><a href="forgot-password.html">Forgot your password?</a></p>
+    <p class="center muted"><a href="login.html">Back to regular sign in</a></p>
+  </section></main>
+  <footer class="container footer" id="site-footer"></footer>
+  <script src="../../index.js"></script>
+  <script src="../js/login.js"></script>
+</body>
+</html>

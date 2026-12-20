@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore internships and build a student profile with InternshipSeekers.">
+  <title>InternshipSeekers | Find Internships</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body data-root="" data-page="home">
+  
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="hero container">
+      <span class="eyebrow">A smarter start to your career</span>
+      <h1 id="hero-title">Find the Perfect Internship with Skill Matching</h1>
+      <p>Stop guessing. Compare your skills and proficiency levels with opportunities from companies looking for emerging talent.</p>
+      <div class="hero-actions">
+        <a class="button" href="pages/html/register.html">Create Student Account</a>
+        <a class="button" href="pages/html/employer-register.html">Register as an Employer</a>
+      </div>
+      <figure class="hero-photo">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSozTj8jg0sF2l9QuPnWxBfkwu3WZeEJcJS8hSkUY7bIJ3TOTANSSzZwlg&amp;s=10" alt="Students collaborating on internship projects" fetchpriority="high">
+        <figcaption>Learn, collaborate, and grow through practical experience.</figcaption>
+      </figure>
+    </section>
+
+    
+    <section class="container section" id="how-it-works">
+      <div class="section-title center">
+        <h2 id="how-title">How it works</h2>
+        <p>Three clear steps from profile to opportunity.</p>
+      </div>
+      <div class="steps" id="steps-list"></div>
+    </section>
+
+    <section class="container section" id="advertisements">
+      <div class="section-title center"><h2>Featured Opportunities &amp; Partner Ads</h2><p>Discover featured internships and external courses or services from our partners.</p></div>
+      <div class="ad-pricing-grid" id="advertisement-pricing" aria-label="Featured internship advertisement rates"><p class="muted">Loading advertisement rates…</p></div>
+      <div class="featured-ad-carousel" aria-label="Featured advertisements">
+        <button class="featured-ad-nav" id="featured-ad-prev" type="button" aria-label="Previous advertisements" hidden>‹</button>
+        <div class="featured-ad-grid" id="featured-ad-grid" aria-live="polite"><p class="empty-state">No featured advertisements right now.</p></div>
+        <button class="featured-ad-nav" id="featured-ad-next" type="button" aria-label="Next advertisements" hidden>›</button>
+      </div>
+    </section>
+
+    <section class="container section" id="internships">
+      <div class="section-title center">
+        <h2 id="internships-title">Internship Opportunities</h2>
+        <p>Browse openings shared by employers. Filter, sort and save the ones you like.</p>
+      </div>
+
+      
+      <div class="controls card">
+        <div class="category-buttons" id="category-buttons">
+          <button class="button small filter-button active" type="button" data-category="All">All</button>
+          <button class="button small filter-button" type="button" data-category="Technology">Technology</button>
+          <button class="button small filter-button" type="button" data-category="Data">Data</button>
+          <button class="button small filter-button" type="button" data-category="Design">Design</button>
+          <button class="button small filter-button" type="button" data-category="Business">Business</button>
+        </div>
+        <div class="control-row">
+          <div class="field">
+            <label for="search-input">Search</label>
+            <input id="search-input" type="search" placeholder="Search by title, company or city" maxlength="60">
+          </div>
+          <div class="field">
+            <label for="sort-select">Sort by</label>
+            <select id="sort-select">
+              <option value="default">Default order</option>
+              <option value="stipend-low">Stipend: Low to High</option>
+              <option value="stipend-high">Stipend: High to Low</option>
+              <option value="title-az">Title: A to Z</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <p class="muted" id="result-count"></p>
+
+      <div class="home-layout">
+        <div>
+          
+          <div class="featured-opportunities" id="internship-list"></div>
+          <p class="empty-state" id="no-results" hidden>No internships match your search. Try another category or keyword.</p>
+        </div>
+
+        
+        <div class="side-panel">
+          <aside class="card side-box" id="details-panel">
+            <h3>Internship details</h3>
+            <p class="muted" id="details-placeholder">Click "View details" on a card to see its full information here.</p>
+            <div id="details-box" hidden>
+              <img id="details-image" class="details-image" alt="" hidden>
+              <h4 id="details-title"></h4>
+              <p class="muted" id="details-company"></p>
+              <div class="internship-detail-facts">
+                <p><strong>Duration</strong><span id="details-duration">Not specified</span></p>
+                <p><strong>Stipend</strong><span id="details-stipend">Not specified</span></p>
+                <p><strong>Application deadline</strong><span id="details-deadline">Not specified</span></p>
+                <p><strong>Internship start date</strong><span id="details-start-date">Not specified</span></p>
+                <p><strong>Internship end date</strong><span id="details-end-date">Not specified</span></p>
+              </div>
+              <p class="compensation-source" id="details-compensation-source" hidden></p>
+              <h5>About this internship</h5>
+              <p id="details-application"></p>
+              <p><a class="button small secondary" id="details-website-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Visit internship website</a></p>
+              <p id="details-description"></p>
+              <p class="muted" id="details-skills"></p>
+              <button class="button small" id="details-apply-profile" type="button" hidden>Apply with profile</button>
+              <p class="prototype-note" id="details-apply-message" role="status" aria-live="polite"></p>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="container section" id="gallery-section">
+      <div class="section-title center">
+        <h2>Life at our partner companies</h2>
+        <p>Scroll down and watch the pictures load when they come into view.</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </section>
+  </main>
+
+  
+  <footer class="container footer" id="site-footer"></footer>
+
+  
+  <script src="index.js"></script>
+  <script src="pages/js/data.js"></script>
+  <script src="pages/js/home.js"></script>
+</body>
+</html>

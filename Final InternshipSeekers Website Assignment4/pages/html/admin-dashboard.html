@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Tools | InternshipSeekers</title>
+  <link rel="stylesheet" href="../../index.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-root="../../" data-page="admin-dashboard">
+  <header class="site-header" id="site-header"></header>
+  <main class="container main dashboard-content">
+    <section class="welcome card">
+      <span class="eyebrow">Administration</span>
+      <h1>Admin tools</h1>
+      <p class="muted">Run matching and data discovery, manage student and employer accounts, and manage featured advertisements for internships and external partners.</p>
+      <nav class="internship-actions" aria-label="Admin dashboard sections"><button class="button small" id="open-account-manager" type="button">View accounts</button><a class="button small" href="#paid-ad-requests">Review ad requests</a><a class="button small" href="#live-advertisements">Current site ads</a></nav>
+    </section>
+    <dialog id="accounts-dialog" class="accounts-dialog" aria-labelledby="accounts-dialog-title">
+      <section class="dashboard-section card" id="account-management">
+        <div class="section-title"><div><h2 id="accounts-dialog-title">Student and employer accounts</h2><p class="muted">Search accounts, view details, set a new password, or permanently delete an account and its linked internship activity.</p></div><button class="button small secondary" id="close-account-manager" type="button">Close</button></div>
+        <div class="account-admin-controls"><label for="account-search">Search name, email, or company</label><input id="account-search" type="search" maxlength="100" placeholder="Search accounts"><label for="account-type-filter">Type <select id="account-type-filter"><option value="all">All accounts</option><option value="student">Students</option><option value="employer">Employers</option></select></label><button class="button small" id="reload-accounts" type="button">Refresh accounts</button></div>
+        <div class="candidate-grid" id="managed-accounts"></div>
+        <p class="prototype-note" id="accounts-status" role="status" aria-live="polite"></p>
+      </section>
+    </dialog>
+    <dialog id="reset-password-dialog" class="reset-password-dialog">
+      <form id="reset-password-form" method="dialog">
+        <h2>Set account password</h2>
+        <p class="muted" id="reset-password-account"></p>
+        <label for="new-account-password">New password</label>
+        <input id="new-account-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+        <label for="confirm-account-password">Confirm new password</label>
+        <input id="confirm-account-password" type="password" minlength="8" maxlength="128" autocomplete="new-password" required>
+        <p class="prototype-note" id="reset-password-status" role="status"></p>
+        <div class="internship-actions"><button class="button" id="save-account-password" type="submit">Save password</button><button class="button secondary" id="cancel-password-reset" type="button">Cancel</button></div>
+      </form>
+    </dialog>
+    <section class="dashboard-section card">
+      <h2>Featured advertisement rates</h2>
+      <p class="muted">Set or clear the standard PKR packages. Rates appear on the home page and employer dashboard. For longer durations, employers see the contact email below.</p>
+      <form id="advertisement-pricing-form" class="form-grid">
+        <div class="field"><label for="ad-rate-7">7 days · PKR</label><input id="ad-rate-7" name="rate7Days" type="number" min="1" step="1" placeholder="Not offered"></div>
+        <div class="field"><label for="ad-rate-14">14 days · PKR</label><input id="ad-rate-14" name="rate14Days" type="number" min="1" step="1" placeholder="Not offered"></div>
+        <div class="field"><label for="ad-rate-30">30 days · PKR</label><input id="ad-rate-30" name="rate30Days" type="number" min="1" step="1" placeholder="Not offered"></div>
+        <div class="field"><label for="ad-pricing-contact">Custom-duration contact email</label><input id="ad-pricing-contact" name="contactEmail" type="email" maxlength="254" placeholder="advertising@example.com"></div>
+        <div class="field"><button class="button" type="submit">Save rates</button></div>
+        <div class="field"><button class="button secondary" id="clear-advertisement-pricing" type="button">Clear all rates</button></div>
+      </form>
+      <p class="prototype-note" id="advertisement-pricing-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="dashboard-section card">
+      <div class="section-title"><div><h2>External advertisements</h2><p class="muted">Manage promotions for external organizations, courses, or services.</p></div><button class="button" id="open-external-ad-form" type="button">Add external advertisement</button></div>
+      <div id="external-ad-form-panel" hidden>
+      <p class="muted">Promote an external organization, course, or service such as Coursera. The ad links directly to the destination website.</p>
+      <form id="external-ad-form" class="form-grid">
+        <div class="field"><label for="external-ad-title">Advertisement title</label><input id="external-ad-title" name="title" maxlength="160" required placeholder="Example: Data Science Professional Certificate"></div>
+        <div class="field"><label for="external-advertiser">Organization</label><input id="external-advertiser" name="advertiserName" maxlength="160" required placeholder="Example: Coursera"></div>
+        <div class="field full"><label for="external-ad-description">Short description</label><textarea id="external-ad-description" name="description" maxlength="1200" rows="3" placeholder="Describe the course, event, or service."></textarea></div>
+        <div class="field full"><label for="external-ad-image">Image URL (optional)</label><input id="external-ad-image" name="imageUrl" type="url" maxlength="2000" placeholder="https://example.com/course-image.jpg"></div>
+        <div class="field full"><label for="external-ad-url">Destination website URL</label><input id="external-ad-url" name="destinationUrl" type="url" maxlength="2000" required placeholder="https://www.example.com"></div>
+        <div class="field"><label for="external-ad-button">Button text</label><input id="external-ad-button" name="buttonLabel" maxlength="40" value="Visit website" required></div>
+        <div class="field"><label for="external-ad-start">Start date (optional)</label><input id="external-ad-start" name="startsAt" type="date"></div>
+        <div class="field"><label for="external-ad-end">End date (optional)</label><input id="external-ad-end" name="endsAt" type="date"></div>
+        <div class="field"><button class="button" type="submit">Publish advertisement</button></div>
+        <div class="field"><button class="button secondary" id="cancel-external-ad-form" type="button">Cancel</button></div>
+      </form>
+      </div>
+      <p class="prototype-note" id="external-ad-status" role="status" aria-live="polite"></p>
+      <div class="candidate-grid" id="external-ad-list"></div>
+    </section>
+    <section class="dashboard-section card" id="paid-ad-requests">
+      <div class="section-title"><div><h2>Paid advertisement requests</h2><p class="muted">Open each uploaded payment receipt and verify the payment before approving placement in the home page advertisement panel. Internship listings and matching remain available while an ad request is pending.</p></div><label for="ad-status-filter">Show <select id="ad-status-filter"><option value="pending">Pending requests</option><option value="approved">Approved</option><option value="rejected">Rejected</option><option value="all">All requests</option></select></label></div>
+      <div class="candidate-grid" id="advertisement-requests"></div>
+      <p class="prototype-note" id="advertisement-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="dashboard-section card" id="live-advertisements">
+      <div class="section-title"><div><h2>Currently on the site</h2><p class="muted">Active featured internships and external ads currently eligible to appear in the home page panel.</p></div><button class="button small" id="refresh-live-advertisements" type="button">Refresh current ads</button></div>
+      <div class="candidate-grid" id="live-advertisement-list"></div>
+      <p class="prototype-note" id="live-advertisement-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="dashboard-section card">
+      <h2>Matching</h2>
+      <p class="muted">Recalculate matches for all active students and current internships.</p>
+      <button class="button" id="run-matching" type="button">Run full match refresh</button>
+      <p class="prototype-note" id="matching-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="dashboard-section card">
+      <h2>Data pipeline</h2>
+      <p class="muted">Search Google Jobs, scrape discovered company pages directly, then match newly discovered listings.</p>
+      <button class="button" id="run-pipeline" type="button">Run data pipeline now</button>
+      <pre class="prototype-note" id="pipeline-status" role="status" aria-live="polite"></pre>
+    </section>
+  </main>
+  <footer class="container footer" id="site-footer"></footer>
+  <script src="../../index.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employer Dashboard | InternshipSeekers</title>
+  <link rel="stylesheet" href="../../index.css">
+  <link rel="stylesheet" href="../css/pages.css">
+</head>
+<body data-root="../../" data-page="employer-dashboard">
+  
+  <header class="site-header" id="site-header"></header>
+  <main class="container main dashboard-content" id="employer-dashboard">
+    <section class="welcome card company-card">
+      <span class="eyebrow">Employer Profile</span>
+      <h1 id="company-title">Company profile</h1>
+      <p class="muted" id="company-summary">No company profile has been created yet.</p>
+      
+      <button class="button small" id="clear-employer" type="button">Log out</button>
+    </section>
+    <section class="dashboard-section card role-form-card">
+      <div class="section-title"><div><h2>Your internships</h2><p class="muted">New listings are published and matched immediately. Paid advertisement placement requires a separate request and admin approval.</p></div><button class="button" id="open-internship-form" type="button">Add internship</button></div>
+      <p class="employer-ad-pricing muted" id="employer-ad-pricing" aria-live="polite">Loading advertisement rates…</p>
+      <div id="internship-form-panel" hidden>
+      <form id="internship-form">
+        <div class="form-grid">
+          <div class="field full"><label for="role-title">Internship Title</label><input id="role-title" name="title" placeholder="For example: Web Development Intern" maxlength="100" required><small class="field-error">Please enter an internship title.</small></div>
+          <div class="field full"><label for="role-description">What will the intern do?</label><textarea id="role-description" name="description" rows="3" placeholder="Describe the intern's main tasks" maxlength="1000" required></textarea><small class="field-error">Please describe the internship.</small></div>
+          <div class="field full"><label for="role-skills">Required Skills</label><input id="role-skills" name="skills" placeholder="For example: JavaScript, React, HTML" maxlength="300" required><small class="field-error">Enter at least one required skill.</small><small class="muted">Separate each skill with a comma.</small></div>
+          <div class="field"><label for="role-category">Internship Category</label><select id="role-category" name="category"><option value="">Choose a category</option><option>Technology</option><option>Data</option><option>Design</option><option>Business</option></select></div>
+          <div class="field"><label for="role-skill-level">Minimum Skill Level (1–3)</label><input id="role-skill-level" name="skillLevel" type="number" min="1" max="3" step="1" value="1" required><small class="field-error">Enter a whole number from 1 to 3.</small></div>
+          <div class="field"><label for="role-degrees">Preferred Degrees or Fields</label><input id="role-degrees" name="degrees" placeholder="For example: Computer Science, IT" maxlength="200"></div>
+          <div class="field"><label for="role-min-semester">Minimum Semester</label><input id="role-min-semester" name="minSemester" type="number" min="1" max="8" step="1" value="1" required><small class="field-error">Enter a whole semester number from 1 to 8.</small></div>
+          <div class="field"><label for="role-max-semester">Maximum Semester</label><input id="role-max-semester" name="maxSemester" type="number" min="1" max="8" step="1" value="8" required><small class="field-error">Enter a whole semester number from 1 to 8.</small></div>
+          <div class="field"><label for="role-min-cgpa">Minimum CGPA (0–4)</label><input id="role-min-cgpa" name="minCgpa" type="number" min="0" max="4" step="0.01" placeholder="Optional"></div>
+          <div class="field"><label for="role-location">Location</label><input id="role-location" name="location" placeholder="City or Remote" maxlength="100" required><small class="field-error">Please enter a location.</small></div>
+          <div class="field"><label for="role-work-mode">Work Setup</label><select id="role-work-mode" name="workMode" required><option value="Remote">Remote</option><option value="Hybrid">Hybrid</option><option value="On-site">On-site</option></select></div>
+          <div class="field"><label for="role-duration">Duration</label><input id="role-duration" name="duration" placeholder="For example: 10 weeks" maxlength="40" required><small class="field-error">Please enter the internship duration.</small></div>
+          <div class="field full"><label for="role-application-url">Application website URL</label><input id="role-application-url" name="sourceUrl" type="url" placeholder="https://company.com/careers/internship" maxlength="2000"><small class="muted">Optional. Students can use this link to apply on your website.</small></div>
+          <div class="field full"><label for="role-image-url">Internship image URL</label><input id="role-image-url" name="imageUrl" type="url" placeholder="https://company.com/images/internship.jpg" maxlength="2000"><small class="muted">Optional. This image is saved with the listing and used in internship cards when available.</small></div>
+          <div class="field"><label for="role-compensation">Monthly Stipend (PKR)</label><input id="role-compensation" name="stipend" type="number" min="0" step="1000" placeholder="Optional"></div>
+          <div class="field"><label for="role-start-date">Internship Start Date</label><input id="role-start-date" name="startDate" type="date"></div>
+          <div class="field"><label for="role-end-date">Internship End Date</label><input id="role-end-date" name="endDate" type="date"></div>
+          <div class="field"><label for="role-deadline">Application Deadline</label><input id="role-deadline" name="deadline" type="date"></div>
+          <div class="field full"><label for="role-experience">Preferred Experience</label><textarea id="role-experience" name="experience" rows="2" maxlength="500" placeholder="Optional: related internship, project, or volunteer experience"></textarea></div>
+        </div>
+        <p class="prototype-note" id="internship-message"></p>
+        <button class="button wide" type="submit">Add Internship</button>
+        <button class="button wide secondary" id="cancel-internship-form" type="button">Cancel</button>
+      </form>
+      </div>
+      <div class="section-title section-spaced"><h3>Posted internships</h3><p class="muted">To request a paid advertisement, submit the payment reference from the listing. Admins verify the payment and approve or reject the placement.</p></div>
+      <div class="job-list" id="employer-internships"></div>
+    </section>
+    <section class="dashboard-section card">
+      <div class="section-title"><h2>Applications received</h2><p class="muted">Students who applied with their InternshipSeekers profile appear here.</p></div>
+      <div class="candidate-grid" id="employer-applications"></div>
+      <p class="prototype-note" id="employer-applications-status" role="status" aria-live="polite"></p>
+    </section>
+    <section class="dashboard-section">
+      <div class="section-title"><h2 id="talent-title">Recommended student talent</h2><p>Candidates matched to your company's industry. </p></div>
+      <div class="candidate-grid" id="candidate-list"></div>
+    </section>
+  </main>
+  <footer class="container footer" id="site-footer"></footer>
+  <script src="../../index.js"></script>
+  <script src="../js/employer-dashboard.js"></script>
+</body>
+</html>
