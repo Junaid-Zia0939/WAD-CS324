@@ -10,7 +10,7 @@ const internshipSchema = new mongoose.Schema({
   adPaymentReference: { type: String, trim: true, maxlength: 160, default: '' },
   adPaymentReceipt: {
     data: { type: Buffer, default: undefined },
-    mimeType: { type: String, enum: ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'], default: '' },
+    mimeType: { type: String, enum: ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'], default: undefined },
     originalName: { type: String, trim: true, maxlength: 180, default: '' },
     uploadedAt: { type: Date, default: null }
   },
