@@ -131,12 +131,15 @@ document.addEventListener('DOMContentLoaded', async function () {
       advertisementPricing.append(empty);
     }
     if (pricing.contactEmail) {
-      const contact = document.createElement('a');
-      contact.className = 'ad-custom-contact';
-      contact.href = `mailto:${encodeURIComponent(pricing.contactEmail)}?subject=${encodeURIComponent('Custom advertisement duration')}`;
-      contact.textContent = `Need a longer or custom duration? Contact ${pricing.contactEmail}`;
-      advertisementPricing.append(contact);
-    }
+  const contact = document.createElement('a');
+  contact.href =
+    `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(pricing.contactEmail)}&su=${encodeURIComponent('Custom advertisement duration')}`;
+  contact.target = '_blank';
+  contact.rel = 'noopener noreferrer';
+  contact.textContent =
+    `Contact ${pricing.contactEmail} for a longer or custom duration`;
+  advertisementPricing.append(contact);
+}
   }
   function renderCurrentFeaturedAdvertisement() {
     if (!featuredAdGrid) return;
