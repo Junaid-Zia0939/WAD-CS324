@@ -207,7 +207,7 @@ router.get('/matches', verifyToken, requireRole(['employer']), async (request, r
     await connectDB();
     const matches = await Match.find({ companyId: request.user.id, matchScore: { $gt: 75 } })
       .sort({ matchScore: -1 })
-      .populate('studentId', 'fullName university degree semester cgpa skills')
+      .populate('studentId','fullName email university degree semester cgpa skills experience graduationMonth linkedinUrl githubUrl portfolioUrl')
       .populate({ path: 'internshipId', match: { isActive: true }, select: 'title' });
     return response.json({ matches: matches.filter((match) => match.internshipId) });
   } catch (error) { return next(error); }
