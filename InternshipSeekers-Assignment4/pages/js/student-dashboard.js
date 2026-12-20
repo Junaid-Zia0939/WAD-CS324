@@ -125,14 +125,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     const card = document.createElement('article');
     card.className = 'internship-card';
     card.dataset.jobId = job._id;
-    if (job.imageUrl) {
-      const image = document.createElement('img');
-      image.src = job.imageUrl;
-      image.alt = `${job.title} internship`;
-      image.loading = 'lazy';
-      image.onerror = () => image.remove();
-      card.append(image);
-    }
+   
     const row = document.createElement('div');
     row.className = 'job-row';
     const info = document.createElement('div');
